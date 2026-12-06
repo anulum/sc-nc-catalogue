@@ -16,4 +16,5 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 ### Changed
 
+- The archive metadata titles the record "SC NEUROMORPHIC COMPUTING SYSTEMS SC NeuroCore Catalogue", so it names the group the repository belongs to; only the title changes.
 - The open Dependabot updates are adopted: the development lock moves griffelib to 2.4.1, mkdocs-material to 9.8.2, mkdocstrings to 1.0.8, mkdocstrings-python to 2.0.11, pre-commit to 4.7.0, types-jsonschema to 4.26.0.20261006, uv to 0.13.9 and virtualenv to 21.14.13; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5; CI installs uv 0.13.9, the locked version. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
