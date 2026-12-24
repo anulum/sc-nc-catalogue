@@ -22,7 +22,7 @@ from typing import TextIO, TypedDict, cast
 
 from bootstrap_native_tools import bootstrap_native_tools
 
-PROVENANCE_SHA256 = "fac130021d6fa69e8af529094cce82dc1338ebb2279089fb70852c678c0b8bdd"
+PROVENANCE_SHA256 = "37aa2ab9b9dbcdf5d445a22e65fdab242899e447a56db36ed55f965853aab89c"
 MAX_INPUT_BYTES = 2_097_152
 
 
@@ -150,7 +150,7 @@ def validate_dependency_alignment(root: Path) -> DependencyReport:
     Notes
     -----
     The receipt is selected by a digest compiled into maintained source before
-    it is decoded. Its complete 103-package graph, active version constraints,
+    it is decoded. Its complete 104-package graph, active version constraints,
     extras closure, licences and source-artifact lock membership were checked
     when selecting the source. Runtime compares every original METADATA byte.
     It also requires the selected interpreter and executable console
@@ -165,7 +165,7 @@ def validate_dependency_alignment(root: Path) -> DependencyReport:
         return DependencyReport((DependencyIssue("invocation", "invalid_repository_root", 4),))
     root = Path(os.path.abspath(root))
     reasons: list[DependencyIssue] = []
-    if sys.version_info != (3, 13, 16, "final", 0):
+    if sys.version_info != (3, 13, 18, "final", 0):
         reasons.append(DependencyIssue("tooling_python", "interpreter_not_selected", 3))
     if sys.prefix == sys.base_prefix:
         reasons.append(DependencyIssue("installed_environment", "virtual_environment_required", 3))
